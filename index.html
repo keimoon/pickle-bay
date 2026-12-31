@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pickle Bay • Doubles Pickleball</title>
+<meta name="description" content="Play doubles pickleball with up to four local players. Choose from eight characters and four courts, with bots filling open seats.">
+<meta name="theme-color" content="#051842">
+<meta property="og:title" content="Pickle Bay • Doubles Pickleball">
+<meta property="og:description" content="Play doubles pickleball with up to four local players. Choose from eight characters and four courts, with bots filling open seats.">
+<meta property="og:image" content="https://keimoon.github.io/pickle-bay/cover.webp">
+<meta property="og:url" content="https://keimoon.github.io/pickle-bay/">
+<link rel="icon" href="./assets/ball-BpS-6zdE.svg" type="image/svg+xml">
+<style>*{box-sizing:border-box}body{color:#fff;background:#021434;place-items:center;min-height:100dvh;margin:0;font:700 16px system-ui;display:grid}main{aspect-ratio:16/9;background:linear-gradient(#0d74d8,#00c1dd 64%,#018ea7);width:min(100vw,177.778dvh);position:relative;overflow:hidden;container-type:inline-size}canvas{width:100%;height:100%;display:block;position:absolute;inset:0}#hud{touch-action:none}#hud[hidden]{display:none}#loading{text-align:center;background:radial-gradient(at 65% 40%,#1fbfdf,#0056ba);align-content:center;justify-items:center;gap:1.4em;padding:10%;display:grid;position:absolute;inset:0}#loading[hidden]{display:none}progress{accent-color:#ffde1a;width:46%}#retry{color:#051842;background:#ffdf24;border-radius:2em;padding:.75em 2em}</style>
+  <script type="module" crossorigin src="./assets/index-L87c4DZ4.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Bi0gFbQd.css">
+</head>
+<body>
+<main>
+<canvas id="play"></canvas>
+<canvas hidden id="hud" width="1600" height="900" aria-label="Pickle Bay doubles. Left and right select a seat, B and C change character, V changes court, Space starts play. WASD to move, J square, K circle, I triangle, L cross. Escape pauses."></canvas>
+<section id="home" hidden aria-label="Doubles setup">
+
+  <h1 class="logo">Pickle Bay</h1>
+  <div class="versus" aria-hidden="true">VS</div>
+  <section id="setup" aria-labelledby="settings-title" hidden>
+    <header><h2 id="settings-title">Match settings</h2><div class="logo" aria-hidden="true"></div></header>
+    <div class="settings-body">
+      <ul id="settings" aria-label="Match settings"></ul>
+      <aside>
+        <div id="preview">
+          <div id="court-image"></div>
+          <div id="formation" hidden><b></b><b></b><b></b><b></b></div>
+        </div>
+        <h3 id="help-title"></h3>
+        <p id="help"></p>
+      </aside>
+    </div>
+    <footer>
+      <button id="back"><kbd></kbd> Back</button>
+      <span><kbd>↑ ↓</kbd> Move</span>
+      <span><kbd>← →</kbd> Change</span>
+    </footer>
+  </section>
+  <div id="players"></div>
+  <div class="actions">
+    <button id="start">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4q0-2.8 2.5-1.4l14 8q2.4 1.4 0 2.8l-14 8Q5 22.8 5 20Z" fill="currentColor"/></svg>
+      Play doubles <kbd></kbd>
+    </button>
+    <button id="customize" aria-controls="setup" aria-expanded="false">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+        <path d="M2 7h4m6 0h10M2 17h10m6 0h4"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/>
+      </svg>
+      Settings <kbd></kbd>
+    </button>
+  </div>
+  <div id="summary"><span id="details" aria-live="polite"></span><span id="change-hint"></span><span id="join"></span></div>
+</section>
+<section id="loading"><div class="logo">Pickle Bay</div><progress max="9" value="0"></progress><span id="status" role="status">Getting the court ready…</span><button id="retry" hidden>Retry graphics</button></section>
+</main>
+</body>
+</html>
